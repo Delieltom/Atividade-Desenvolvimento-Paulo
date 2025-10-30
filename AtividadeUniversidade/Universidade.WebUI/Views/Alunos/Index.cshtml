@@ -1,0 +1,24 @@
+@model IEnumerable<Universidade.Aplicacao.DTOs.AlunoViewModel>
+
+<h1>Alunos</h1>
+<p><a href="/Alunos/Criar">Criar novo</a></p>
+<table class="table">
+    <thead>
+        <tr><th>Nome</th><th>Email</th><th>Data Matrícula</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        @foreach(var a in Model)
+        {
+            <tr>
+                <td>@a.NomeCompleto</td>
+                <td>@a.Email</td>
+                <td>@a.DataMatricula.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a href="/Alunos/Detalhes/@a.Id">Detalhes</a> |
+                    <a href="/Alunos/Editar/@a.Id">Editar</a> |
+                    <a href="/Alunos/Deletar/@a.Id">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
