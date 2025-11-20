@@ -1,0 +1,28 @@
+@model List<Application.DTOs.CategoriaDto>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Produtos</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var c in Model)
+    {
+        <tr>
+            <td>@c.Nome</td>
+            <td>@c.Descricao</td>
+            <td>@(c.Produtos?.Count ?? 0)</td>
+            <td>
+                <a href="/Categoria/Edit/@c.Id">Editar</a> |
+                <form style="display:inline" method="post" action="/Categoria/Delete/@c.Id" onsubmit="return confirm('Confirma?');">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

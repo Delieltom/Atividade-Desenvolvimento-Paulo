@@ -1,0 +1,10 @@
+@model Universidade.Aplicacao.DTOs.AlunoViewModel
+
+<h2>Confirmar exclusão</h2>
+<p>Tem certeza que deseja deletar <strong>@Model.NomeCompleto</strong>?</p>
+
+<form asp-action="Deletar" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Deletar</button>
+    <a href="/Alunos/Index" class="btn btn-secondary">Cancelar</a>
+</form>
